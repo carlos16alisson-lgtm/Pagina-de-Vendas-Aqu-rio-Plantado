@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aquário Plantado: Do Zero ao Ecossistema Perfeito | Carlos Alisson V.</title>
+  <meta
+    name="description"
+    content="Pare de perder peixes e dinheiro. O método definitivo para criar um ecossistema aquático estável, cristalino e vivo, mesmo que você seja iniciante absoluto."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #040d06;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #040d06;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #10b981;
+      border-radius: 999px;
+    }
+
+    .glass {
+      background: rgba(16, 185, 129, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .glass-card {
+      background: rgba(16, 185, 129, 0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(16, 185, 129, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .glass-card:hover {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .glow-green {
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .text-glow {
+      text-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.4), 0 0 40px rgba(16, 185, 129, 0.2), 0 0 60px rgba(16, 185, 129, 0.1);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(16, 185, 129, 0.6), 0 0 60px rgba(16, 185, 129, 0.4), 0 0 90px rgba(16, 185, 129, 0.2);
+      }
+    }
+
+    .btn-pulse {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    .timer-box {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .swiper {
+      width: 100%;
+      padding-bottom: 56px;
+    }
+
+    .swiper-slide {
+      background-position: center;
+      background-size: cover;
+      width: 300px;
+      height: auto;
+    }
+
+    .swiper-slide img {
+      display: block;
+      width: 100%;
+      border-radius: 16px;
+      border: 2px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .swiper-3d .swiper-slide-shadow-left,
+    .swiper-3d .swiper-slide-shadow-right {
+      background: none;
+    }
+
+    .swiper-pagination-bullet {
+      background: #10b981 !important;
+      opacity: 0.45;
+    }
+
+    .swiper-pagination-bullet-active {
+      background: #34d399 !important;
+      opacity: 1;
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      color: #34d399 !important;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .swiper-button-prev::after,
+    .swiper-button-next::after {
+      font-size: 16px !important;
+      font-weight: 900;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+
+    .highlight {
+      color: #10b981;
+      font-style: italic;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #10b981 0%, #34d399 50%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes badge-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .badge-pulse {
+      animation: badge-pulse 2s ease-in-out infinite;
+    }
+
+    .section-gradient {
+      background: linear-gradient(180deg, #040d06 0%, #061a0c 50%, #040d06 100%);
+    }
+
+    .urgency-bar {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.9) 0%, rgba(220, 38, 38, 0.95) 100%);
+    }
+
+    .cta-gradient {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    .cta-gradient:hover {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+    }
+
+    .noise-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.1;
+      background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08) 0 1px, transparent 1px), radial-gradient(circle at 80% 30%, rgba(255,255,255,0.07) 0 1px, transparent 1px), radial-gradient(circle at 40% 80%, rgba(255,255,255,0.06) 0 1px, transparent 1px);
+      background-size: 120px 120px, 160px 160px, 140px 140px;
+    }
+
+    .hero-ring {
+      position: absolute;
+      border: 1px solid rgba(16, 185, 129, 0.12);
+      border-radius: 999px;
+      filter: blur(0.2px);
+    }
+
+    @media (max-width: 768px) {
+      .swiper-button-prev,
+      .swiper-button-next {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+  <div class="urgency-bar fixed top-0 left-0 right-0 z-50 py-2 px-4 shadow-lg">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-4 flex-wrap">
+      <div class="flex items-center gap-2 text-sm font-semibold">
+        <i data-lucide="clock" class="w-4 h-4 animate-pulse"></i>
+        <span>Oferta expira em:</span>
+        <div class="flex gap-1" id="countdown">
+          <div class="timer-box px-2 py-1 rounded font-bold min-w-10 text-center">
+            <span id="hours">02</span>
+          </div>
+          <span class="self-center">:</span>
+          <div class="timer-box px-2 py-1 rounded font-bold min-w-10 text-center">
+            <span id="minutes">47</span>
+          </div>
+          <span class="self-center">:</span>
+          <div class="timer-box px-2 py-1 rounded font-bold min-w-10 text-center">
+            <span id="seconds">33</span>
+          </div>
+        </div>
+      </div>
+      <div class="hidden sm:flex items-center gap-2 text-xs bg-black/30 px-3 py-1 rounded-full">
+        <i data-lucide="shield-check" class="w-4 h-4"></i>
+        <span>Compra 100% Segura pela Hotmart</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="min-h-screen flex items-center justify-center relative pt-16 section-gradient overflow-hidden">
+    <div class="noise-overlay"></div>
+    <div class="hero-ring w-[22rem] h-[22rem] top-20 left-[-6rem]"></div>
+    <div class="hero-ring w-[34rem] h-[34rem] bottom-[-10rem] right-[-8rem]"></div>
+
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-emerald-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full mb-8 animate__animated animate__fadeInDown">
+        <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+        <span class="text-sm font-medium text-emerald-300">Método validado por +2.000 ecossistemas</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight mb-6 animate__animated animate__fadeInUp">
+        Pare de ser um <span class="text-red-400">"Matador de Peixes"</span> e crie um <span class="gradient-text">Ecossistema Vivo</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl lg:text-2xl text-gray-300 max-w-3xl mx-auto mb-8 animate__animated animate__fadeInUp animate__delay-1s">
+        O guia definitivo para iniciantes que cansaram de ver peixes morrerem, água ficar verde e lojistas empurrarem produtos inúteis. Construa biologia, não apenas "enfeites".
+      </p>
+
+      <div class="animate__animated animate__fadeInUp animate__delay-2s">
+        <a href="https://pay.hotmart.com/I105232643K" class="cta-gradient btn-pulse inline-flex items-center gap-3 text-white font-bold text-lg sm:text-xl uppercase tracking-wider px-10 py-5 rounded-xl transition-all duration-300 hover:scale-105">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+          Quero Meu Ecossistema Perfeito
+          <i data-lucide="arrow-right" class="w-6 h-6"></i>
+        </a>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 mt-10 animate__animated animate__fadeInUp animate__delay-3s">
+        <div class="flex items-center gap-2 glass px-4 py-2 rounded-lg">
+          <i data-lucide="badge-check" class="w-5 h-5 text-emerald-400"></i>
+          <span class="text-sm">7 dias de garantia</span>
+        </div>
+        <div class="flex items-center gap-2 glass px-4 py-2 rounded-lg">
+          <i data-lucide="zap" class="w-5 h-5 text-emerald-400"></i>
+          <span class="text-sm">Acesso imediato (PDF)</span>
+        </div>
+        <div class="flex items-center gap-2 glass px-4 py-2 rounded-lg">
+          <i data-lucide="infinity" class="w-5 h-5 text-emerald-400"></i>
+          <span class="text-sm">Atualizações vitalícias</span>
+        </div>
+      </div>
+
+      <div class="mt-16 relative animate__animated animate__fadeInUp animate__delay-4s">
+        <div class="glass-card rounded-2xl p-2 max-w-4xl mx-auto">
+          <img src="https://i.ibb.co/6R7RcnhT/067910b7-2db1-431e-958c-f4ce3e74a351.jpg" alt="Aquário plantado exuberante e cristalino" class="rounded-xl w-full h-auto block shadow-2xl" loading="lazy" />
+          
+          <div class="absolute bottom-4 left-4 right-4 glass p-4 rounded-lg flex items-center gap-3 flex-wrap justify-between">
+            <div class="flex -space-x-2">
+              <img src="https://i.pravatar.cc/40?img=1" class="w-10 h-10 rounded-full border-2 border-emerald-500" alt="Aluno" />
+              <img src="https://i.pravatar.cc/40?img=2" class="w-10 h-10 rounded-full border-2 border-emerald-500" alt="Aluno" />
+              <img src="https://i.pravatar.cc/40?img=3" class="w-10 h-10 rounded-full border-2 border-emerald-500" alt="Aluno" />
+            </div>
+            <p class="text-sm text-gray-300">+<span class="text-emerald-400 font-bold">847</span> pessoas pararam de perder peixes</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce z-10">
+      <i data-lucide="chevron-down" class="w-8 h-8 text-emerald-400/50"></i>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 section-gradient">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="inline-block glass px-4 py-2 rounded-full text-sm text-emerald-400 mb-4">Resultados Reais</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4">
+          Veja o que acontece quando você segue a <span class="highlight">biologia, não o marketing</span>
+        </h2>
+        <p class="text-gray-400 text-lg">Deslize e inspire-se com ecossistemas estáveis</p>
+      </div>
+
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper pb-12">
+          <div class="swiper-slide">
+            <div class="glass-card rounded-2xl overflow-hidden h-full">
+              <img src="https://i.ibb.co/Qg8FvQx/8c44ebd2-d50d-46f2-9d2e-4839eee9bd93.jpg" alt="Aquário de Marina Santos" loading="lazy" />
+              <div class="p-4">
+                <div class="flex items-center gap-2 mb-2">
+                  <img src="https://i.pravatar.cc/40?img=10" class="w-8 h-8 rounded-full" alt="Marina" />
+                  <span class="font-semibold">Marina Santos</span>
+                </div>
+                <p class="text-sm text-gray-400">"60 dias seguindo o protocolo de ciclagem. Meu aquário nunca esteve tão cristalino. Parei de comprar 'remédios milagrosos'."</p>
+                <div class="flex items-center gap-1 mt-3 text-yellow-400">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="swiper-slide">
+            <div class="glass-card rounded-2xl overflow-hidden h-full">
+              <img src="https://i.ibb.co/Kz2MKnj6/ecb9cff8-6cdb-4277-b423-e3c15057aea6.jpg" alt="Aquário de Ricardo Oliveira" loading="lazy" />
+              <div class="p-4">
+                <div class="flex items-center gap-2 mb-2">
+                  <img src="https://i.pravatar.cc/40?img=11" class="w-8 h-8 rounded-full" alt="Ricardo" />
+                  <span class="font-semibold">Ricardo Oliveira</span>
+                </div>
+                <p class="text-sm text-gray-400">"Finalmente entendi a ciclagem. Economizei R$800 em equipamentos que eu nem precisava. O método Low Tech funciona."</p>
+                <div class="flex items-center gap-1 mt-3 text-yellow-400">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="swiper-slide">
+            <div class="glass-card rounded-2xl overflow-hidden h-full">
+              <img src="https://i.ibb.co/sdWV3YHS/1e194df4-06ef-4369-8b80-056ed4ebed46.jpg" alt="Aquário de Fernanda Lima" loading="lazy" />
+              <div class="p-4">
+                <div class="flex items-center gap-2 mb-2">
+                  <img src="https://i.pravatar.cc/40?img=12" class="w-8 h-8 rounded-full" alt="Fernanda" />
+                  <span class="font-semibold">Fernanda Lima</span>
+                </div>
+                <p class="text-sm text-gray-400">"Perdia peixes toda semana. Agora tenho 6 meses sem perdas. O módulo de Guerra às Algas salvou meu aquário."</p>
+                <div class="flex items-center gap-1 mt-3 text-yellow-400">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="swiper-slide">
+            <div class="glass-card rounded-2xl overflow-hidden h-full">
+              <img src="https://i.ibb.co/MxBJXn4Y/10e56aaf-a926-48c2-893d-f84c595103e8.jpg" alt="Aquário de Carlos Menezes" loading="lazy" />
+              <div class="p-4">
+                <div class="flex items-center gap-2 mb-2">
+                  <img src="https://i.pravatar.cc/40?img=13" class="w-8 h-8 rounded-full" alt="Carlos" />
+                  <span class="font-semibold">Carlos Menezes</span>
+                </div>
+                <p class="text-sm text-gray-400">"As lojas me enganavam vendendo condicionadores inúteis. Hoje sei exatamente o que comprar e o que ignorar."</p>
+                <div class="flex items-center gap-1 mt-3 text-yellow-400">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="swiper-slide">
+            <div class="glass-card rounded-2xl overflow-hidden h-full">
+              <img src="https://i.ibb.co/rKvcycfC/189eb2d4-e862-4db0-ad1a-cc8acad4e454.jpg" alt="Aquário de Patricia Alves" loading="lazy" />
+              <div class="p-4">
+                <div class="flex items-center gap-2 mb-2">
+                  <img src="https://i.pravatar.cc/40?img=14" class="w-8 h-8 rounded-full" alt="Patricia" />
+                  <span class="font-semibold">Patricia Alves</span>
+                </div>
+                <p class="text-sm text-gray-400">"Comecei do zero com 20L. Hoje tenho um Nanocube de 60L exuberante seguindo o plano de fauna compatível."</p>
+                <div class="flex items-center gap-1 mt-3 text-yellow-400">
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                  <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-[#061A0C]">
+    <div class="max-w-6xl mx-auto">
+      <div class="glass-card rounded-3xl p-8 md:p-12 mb-20 border-emerald-500/30">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <span class="inline-block glass px-4 py-2 rounded-full text-sm text-emerald-400 mb-4">
+              <i data-lucide="user" class="w-4 h-4 inline mr-1"></i>
+              Quem sou eu
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold mb-6">
+              Eu também já fui um <span class="text-red-400">"Matador de Peixes"</span>
+            </h2>
+            <p class="text-gray-300 mb-4 leading-relaxed">
+              Meu nome é <strong>Carlos Alisson V.</strong>, e antes de dominar a biologia aquática, eu cometi todos os erros que você provavelmente está cometendo agora.
+            </p>
+            <p class="text-gray-300 mb-4 leading-relaxed">
+              Comprei meu primeiro aquário de 10L achando que seria fácil. Enchi de peixes no mesmo dia. A água ficou branca, os peixes morreram em 48 horas.
+            </p>
+            <p class="text-gray-300 mb-6 leading-relaxed">
+              Fui à loja e o vendedor me empurrou condicionadores milagrosos, filtros caros e remédios. Gastei mais de R$ 500 e perdi mais peixes.
+              <br /><br />
+              Foi ali que percebi: <strong class="text-emerald-400">o problema não era o equipamento, era a biologia.</strong> Estudei, errei, acertei e criei o método que está neste eBook.
+            </p>
+            <div class="flex items-center gap-3">
+              <img src="https://i.pravatar.cc/150?img=68" alt="Carlos Alisson V." class="w-16 h-16 rounded-full border-2 border-emerald-500" />
+              <div>
+                <p class="font-bold text-emerald-400">Carlos Alisson V.</p>
+                <p class="text-sm text-gray-400">Autor de "Aquário Plantado: Do Zero ao Ecossistema Perfeito"</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="absolute inset-0 bg-emerald-500/20 blur-3xl rounded-full"></div>
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80" alt="Aquário cristalino" class="relative rounded-2xl border border-emerald-500/30 shadow-2xl float-animation object-cover max-h-[720px] w-full" />
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mb-16">
+        <span class="inline-block glass px-4 py-2 rounded-full text-sm text-red-400 mb-4">
+          <i data-lucide="alert-triangle" class="w-4 h-4 inline mr-1"></i>
+          A Verdade que ninguém conta
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-6">
+          Por que seu aquário <span class="highlight">continua falhando</span>?
+        </h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+          E por que as lojas lucram com a sua ignorância sobre biologia...
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mb-16">
+        <div class="glass-card p-6 rounded-2xl flex gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-14 h-14 rounded-xl bg-red-500/20 flex items-center justify-center">
+              <i data-lucide="store" class="w-7 h-7 text-red-400"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">Lojistas vendem soluções, não prevenção</h3>
+            <p class="text-gray-400">Eles ganham comissão sobre produtos. Sugerem comprar mais remédios ou condicionadores enquanto seu aquário colapsa por falta de ciclagem.</p>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl flex gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-14 h-14 rounded-xl bg-orange-500/20 flex items-center justify-center">
+              <i data-lucide="flask-conical" class="w-7 h-7 text-orange-400"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">O mito do Aquário Pronto</h3>
+            <p class="text-gray-400">Sem colonizar bactérias nitrificantes, a amônia se acumula, queima as brânquias dos peixes e destrói a estabilidade. Não existe atalho.</p>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl flex gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-14 h-14 rounded-xl bg-yellow-500/20 flex items-center justify-center">
+              <i data-lucide="shopping-cart" class="w-7 h-7 text-yellow-400"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">Equipamento caro não salva biologia fraca</h3>
+            <p class="text-gray-400">Filtro de R$ 1.000, CO₂ industrial, iluminação profissional... nada disso compensa uma base biológica errada.</p>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl flex gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-14 h-14 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+              <i data-lucide="lightbulb" class="w-7 h-7 text-emerald-400"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">A solução é simples, mas não óbvia</h3>
+            <p class="text-gray-400">Bactérias precisam de tempo, substrato e superfície. Com o método certo, você cria um ecossistema estável em 30 dias.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="https://pay.hotmart.com/I105232643K" class="cta-gradient btn-pulse inline-flex items-center gap-3 text-white font-bold uppercase tracking-wider px-8 py-4 rounded-xl transition-all duration-300 hover:scale-105">
+          Quero aprender a fazer certo
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 section-gradient" id="conteudo">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="inline-block glass px-4 py-2 rounded-full text-sm text-emerald-400 mb-4">
+          <i data-lucide="book-open" class="w-4 h-4 inline mr-1"></i>
+          Estrutura do eBook
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-6">
+          Do Zero ao <span class="highlight">Ecossistema Perfeito</span>
+        </h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+          7 módulos práticos. Sem teoria desnecessária. Focado em biologia aplicada e resultados visuais.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-emerald-500 text-xs font-bold px-3 py-1 rounded-bl-lg">FUNDAMENTO</div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center mb-4">
+            <i data-lucide="brain" class="w-6 h-6 text-emerald-400"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">1. Mindset & Planejamento</h3>
+          <p class="text-gray-400 mb-4">Pare de tratar como enfeite. Entenda que você está criando um ecossistema vivo. Definição de objetivos, tamanho ideal e erros de iniciante a evitar.</p>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Aquário x Ecossistema</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Tamanho mínimo viável</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Orçamento inteligente</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden border-emerald-500/50">
+          <div class="absolute top-0 right-0 bg-emerald-600 text-xs font-bold px-3 py-1 rounded-bl-lg">CRÍTICO</div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center mb-4">
+            <i data-lucide="shield-check" class="w-6 h-6 text-emerald-400"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">2. Ciclagem Blindada (30 dias)</h3>
+          <p class="text-gray-400 mb-4">O coração do método. Protocolo passo a passo para colonizar bactérias nitrificantes sem falhas. Gráficos de amônia, nitrito e nitrato explicados.</p>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Ciclo do nitrogênio simplificado</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Protocolo de 30 dias</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Testes e confirmação</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-amber-500 text-xs font-bold px-3 py-1 rounded-bl-lg">BASE</div>
+          <div class="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center mb-4">
+            <i data-lucide="layers" class="w-6 h-6 text-amber-400"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">3. Substrato & Hardscape</h3>
+          <p class="text-gray-400 mb-4">A fundação do ecossistema. Como montar camadas de substrato fértil, escolher pedras e madeiras seguras e evitar contaminantes.</p>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Camadas do substrato</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Hardscape seguro</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Evitando contaminantes</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-blue-500 text-xs font-bold px-3 py-1 rounded-bl-lg">FERRAMENTAS</div>
+          <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center mb-4">
+            <i data-lucide="settings" class="w-6 h-6 text-blue-400"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">4. Equipamentos Essenciais</h3>
+          <p class="text-gray-400 mb-4">O que comprar e o que não comprar. Filtros, iluminação e termostatos dimensionados para Low Tech. Fuja do overkill.</p>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Filtração adequada</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Iluminação Low Tech</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Lista do que evitar</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-green-500 text-xs font-bold px-3 py-1 rounded-bl-lg">FLORA</div>
+          <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center mb-4">
+            <i data-lucide="leaf" class="w-6 h-6 text-green-400"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">5. Flora: Plantas Low Tech</h3>
+          <p class="text-gray-400 mb-4">Seleção de plantas blindadas para iniciantes. Espécies que crescem sem CO₂ injetado e ajudam a competir com algas.</p>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Top 10 plantas fáceis</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Plantio correto</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Competição vs. algas</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-purple-500 text-xs font-bold px-3 py-1 rounded-bl-lg">FAUNA</div>
+          <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-4">
+            <i data-lucide="fish" class="w-6 h-6 text-purple-400"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">6. Fauna & Compatibilidade</h3>
+          <p class="text-gray-400 mb-4">Quem pode viver com quem. Cálculo de biocarga, espécies pacíficas e o erro fatal de misturar peixes incompatíveis.</p>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Cardápio de espécies</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Cálculo de biocarga</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Introdução segura</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden border-red-500/30">
+          <div class="absolute top-0 right-0 bg-red-500 text-xs font-bold px-3 py-1 rounded-bl-lg">MANUTENÇÃO</div>
+          <div class="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center mb-4">
+            <i data-lucide="shield-alert" class="w-6 h-6 text-red-400"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">7. Guerra às Algas & TPA</h3>
+          <p class="text-gray-400 mb-4">Rotina de manutenção preventiva. Trocas parciais de água corretas, identificação de algas e como resolver sem remédios milagrosos.</p>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Rotina de TPA</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Identificação de algas</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Soluções biológicas</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden border-amber-500/50 bg-amber-900/10">
+          <div class="absolute top-0 right-0 bg-gradient-to-r from-amber-400 to-orange-500 text-xs font-bold px-3 py-1 rounded-bl-lg">BÔNUS EXCLUSIVO</div>
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 flex items-center justify-center mb-4">
+            <i data-lucide="gift" class="w-6 h-6 text-amber-400"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Checklist de Compra Rápida</h3>
+          <p class="text-gray-400 mb-4">Extraído da página 41 do eBook. Leve esta lista à loja e compre exatamente o necessário, sem ser enganado.</p>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li class="flex items-center gap-2"><i data-lucide="star" class="w-4 h-4 text-amber-400"></i> Lista à prova de vendedores</li>
+            <li class="flex items-center gap-2"><i data-lucide="star" class="w-4 h-4 text-amber-400"></i> Orçamento otimizado</li>
+            <li class="flex items-center gap-2"><i data-lucide="star" class="w-4 h-4 text-amber-400"></i> Nada de upgrades inúteis</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-[#061A0C]">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="inline-block glass px-4 py-2 rounded-full text-sm text-emerald-400 mb-4">
+          <i data-lucide="mouse-pointer-click" class="w-4 h-4 inline mr-1"></i>
+          Simples e Rápido
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-6">
+          Como <span class="highlight">garantir seu acesso</span> em 3 passos
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center glass-card rounded-2xl p-6">
+          <div class="w-20 h-20 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-6 relative">
+            <i data-lucide="mouse-pointer-click" class="w-10 h-10 text-emerald-400"></i>
+            <span class="absolute -top-2 -right-2 w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center font-bold text-lg">1</span>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Clique no botão</h3>
+          <p class="text-gray-400">Clique no botão verde abaixo e vá para a página de pagamento segura da Hotmart.</p>
+        </div>
+
+        <div class="text-center glass-card rounded-2xl p-6">
+          <div class="w-20 h-20 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-6 relative">
+            <i data-lucide="credit-card" class="w-10 h-10 text-emerald-400"></i>
+            <span class="absolute -top-2 -right-2 w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center font-bold text-lg">2</span>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Pagamento Seguro</h3>
+          <p class="text-gray-400">Escolha PIX ou Cartão. A plataforma Hotmart é 100% segura e criptografada.</p>
+        </div>
+
+        <div class="text-center glass-card rounded-2xl p-6">
+          <div class="w-20 h-20 rounded-full bg-emerald-500/20 flex items-center justify-center mx-auto mb-6 relative">
+            <i data-lucide="mail-open" class="w-10 h-10 text-emerald-400"></i>
+            <span class="absolute -top-2 -right-2 w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center font-bold text-lg">3</span>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Acesso Imediato</h3>
+          <p class="text-gray-400">Pronto. Seu eBook em PDF chega no e-mail em segundos para você começar a estudar agora mesmo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 section-gradient" id="garantia">
+    <div class="max-w-4xl mx-auto">
+      <div class="glass-card rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent"></div>
+
+        <div class="relative z-10">
+          <div class="w-32 h-32 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center mx-auto mb-8 shadow-2xl badge-pulse">
+            <div class="text-center">
+              <span class="text-4xl font-extrabold">7</span>
+              <span class="block text-xs uppercase tracking-wider">dias</span>
+            </div>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl font-extrabold mb-6">Garantia Incondicional de 7 Dias</h2>
+
+          <p class="text-xl text-gray-300 mb-6 max-w-2xl mx-auto">
+            Se dentro de 7 dias você achar que o conteúdo não entrega valor, ou simplesmente não gostar do tom de voz,
+            basta enviar um e-mail e devolveremos <span class="text-emerald-400 font-bold">100% do seu dinheiro</span>.
+            Sem perguntas. Sem burocracia.
+          </p>
+
+          <p class="text-gray-400 mb-8">
+            <i data-lucide="shield-check" class="w-5 h-5 inline mr-1 text-emerald-400"></i>
+            O risco é totalmente meu. Se o método não funcionar para você, não quero seu dinheiro.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-4">
+            <div class="glass px-4 py-2 rounded-lg flex items-center gap-2">
+              <i data-lucide="lock" class="w-4 h-4 text-emerald-400"></i>
+              <span class="text-sm">Pagamento seguro</span>
+            </div>
+            <div class="glass px-4 py-2 rounded-lg flex items-center gap-2">
+              <i data-lucide="shield" class="w-4 h-4 text-emerald-400"></i>
+              <span class="text-sm">Reembolso garantido</span>
+            </div>
+            <div class="glass px-4 py-2 rounded-lg flex items-center gap-2">
+              <i data-lucide="headphones" class="w-4 h-4 text-emerald-400"></i>
+              <span class="text-sm">Suporte por e-mail</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-[#061A0C]" id="faq">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="inline-block glass px-4 py-2 rounded-full text-sm text-emerald-400 mb-4">
+          <i data-lucide="help-circle" class="w-4 h-4 inline mr-1"></i>
+          Tire suas dúvidas
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">
+          Perguntas <span class="highlight">Frequentes</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <div class="faq-item glass-card rounded-xl overflow-hidden">
+          <button class="faq-question w-full p-6 text-left flex items-center justify-between gap-4" onclick="toggleFaq(this)">
+            <span class="text-lg font-semibold">É um curso em vídeo ou eBook?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-emerald-400 flex-shrink-0"></i>
+          </button>
+          <div class="faq-answer px-6">
+            <p class="pb-6 text-gray-400">É um <strong>eBook (PDF)</strong> completo, formatado para leitura em qualquer dispositivo. Contém mais de 100 páginas de conteúdo prático, checklists e protocolos.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card rounded-xl overflow-hidden">
+          <button class="faq-question w-full p-6 text-left flex items-center justify-between gap-4" onclick="toggleFaq(this)">
+            <span class="text-lg font-semibold">Serve para aquários pequenos, tipo 20 litros?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-emerald-400 flex-shrink-0"></i>
+          </button>
+          <div class="faq-answer px-6">
+            <p class="pb-6 text-gray-400">Sim. O método funciona para qualquer tamanho. Aquários menores são mais desafiadores biologicamente, então você aprenderá técnicas específicas para manter estabilidade em volumes compactos.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card rounded-xl overflow-hidden">
+          <button class="faq-question w-full p-6 text-left flex items-center justify-between gap-4" onclick="toggleFaq(this)">
+            <span class="text-lg font-semibold">O acesso é vitalício?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-emerald-400 flex-shrink-0"></i>
+          </button>
+          <div class="faq-answer px-6">
+            <p class="pb-6 text-gray-400">Sim. Você paga uma vez e o eBook é seu para sempre. Isso inclui atualizações futuras do material e bônus adicionados posteriormente.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card rounded-xl overflow-hidden">
+          <button class="faq-question w-full p-6 text-left flex items-center justify-between gap-4" onclick="toggleFaq(this)">
+            <span class="text-lg font-semibold">Sou completamente iniciante. Consigo aplicar?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-emerald-400 flex-shrink-0"></i>
+          </button>
+          <div class="faq-answer px-6">
+            <p class="pb-6 text-gray-400">Exatamente para isso que o material foi criado. Tudo é explicado em linguagem simples, sem jargões desnecessários, com sequência lógica para você acompanhar do zero.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card rounded-xl overflow-hidden">
+          <button class="faq-question w-full p-6 text-left flex items-center justify-between gap-4" onclick="toggleFaq(this)">
+            <span class="text-lg font-semibold">E se eu tiver dúvidas durante a leitura?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-emerald-400 flex-shrink-0"></i>
+          </button>
+          <div class="faq-answer px-6">
+            <p class="pb-6 text-gray-400">Você terá acesso a um canal de suporte por e-mail para dúvidas relacionadas ao conteúdo, com resposta em até 24 a 48 horas úteis.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 section-gradient" id="oferta">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/20 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10">
+          <span class="inline-block glass px-4 py-2 rounded-full text-sm text-emerald-400 mb-6">
+            <i data-lucide="clock" class="w-4 h-4 inline mr-1 animate-pulse"></i>
+            Oferta por tempo limitado
+          </span>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-6">
+            Pronto para <span class="gradient-text">parar de matar peixes</span>?
+          </h2>
+
+          <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+            Junte-se a mais de 2.000 aquaristas que já transformaram seus enfeites em ecossistemas vivos, estáveis e cristalinos.
+          </p>
+
+          <div class="mb-8">
+            <span class="text-gray-400 line-through text-xl">De R$ 97,00</span>
+            <div class="text-5xl font-extrabold text-emerald-400 mb-2">R$ 47<span class="text-xl">,00</span></div>
+            <span class="text-gray-400">ou 12x de R$ 4,70</span>
+          </div>
+
+          <a href="https://pay.hotmart.com/I105232643K" class="cta-gradient btn-pulse inline-flex items-center gap-3 text-white font-bold text-xl uppercase tracking-wider px-12 py-6 rounded-xl transition-all duration-300 hover:scale-105 min-h-[60px]">
+            <i data-lucide="sparkles" class="w-7 h-7"></i>
+            Quero Garantir Meu Acesso Agora
+            <i data-lucide="arrow-right" class="w-7 h-7"></i>
+          </a>
+
+          <div class="flex flex-wrap justify-center gap-6 mt-10">
+            <div class="flex items-center gap-2 text-gray-400">
+              <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+              <span class="text-sm">Pagamento seguro</span>
+            </div>
+            <div class="flex items-center gap-2 text-gray-400">
+              <i data-lucide="lock" class="w-5 h-5 text-emerald-400"></i>
+              <span class="text-sm">Dados criptografados</span>
+            </div>
+            <div class="flex items-center gap-2 text-gray-400">
+              <i data-lucide="credit-card" class="w-5 h-5 text-emerald-400"></i>
+              <span class="text-sm">Hotmart</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-12 px-4 bg-[#030806] border-t border-emerald-500/10">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-emerald-500 flex items-center justify-center">
+              <i data-lucide="fish" class="w-6 h-6 text-white"></i>
+            </div>
+            <span class="font-bold text-xl">Aquário Plantado</span>
+          </div>
+          <p class="text-gray-400 text-sm">
+            Método prático para dominar o aquarismo plantado e ter um aquário saudável sem ser um especialista em biologia. Por Carlos Alisson V.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4">Links Úteis</h4>
+          <ul class="space-y-2 text-gray-400 text-sm">
+            <li><a href="#" onclick="event.preventDefault(); showToast('Adicione aqui sua política de privacidade.');" class="hover:text-emerald-400 transition-colors">Política de Privacidade</a></li>
+            <li><a href="#" onclick="event.preventDefault(); showToast('Adicione aqui seus termos de uso.');" class="hover:text-emerald-400 transition-colors">Termos de Uso</a></li>
+            <li><a href="#garantia" class="hover:text-emerald-400 transition-colors">Garantia de 7 Dias</a></li>
+            <li><a href="#faq" class="hover:text-emerald-400 transition-colors">Dúvidas Frequentes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4">Suporte</h4>
+          <ul class="space-y-2 text-gray-400 text-sm">
+            <li class="flex items-center gap-2">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>suporte@aquarismoplantado.com.br</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Seg a Sex: 9h às 18h</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-emerald-500/10 pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="text-gray-500 text-sm">
+            © <span id="currentYear"></span> Aquarismo Plantado. Todos os direitos reservados.
+          </p>
+
+          <div class="flex items-center gap-4 flex-wrap justify-center">
+            <div class="glass px-3 py-1 rounded flex items-center gap-2">
+              <i data-lucide="shield" class="w-4 h-4 text-emerald-400"></i>
+              <span class="text-xs text-gray-400">SSL Seguro</span>
+            </div>
+            <div class="glass px-3 py-1 rounded flex items-center gap-2">
+              <i data-lucide="lock" class="w-4 h-4 text-emerald-400"></i>
+              <span class="text-xs text-gray-400">Criptografia</span>
+            </div>
+            <div class="glass px-3 py-1 rounded flex items-center gap-2">
+              <i data-lucide="credit-card" class="w-4 h-4 text-emerald-400"></i>
+              <span class="text-xs text-gray-400">Checkout Hotmart</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed right-4 bottom-4 translate-y-8 opacity-0 pointer-events-none transition-all duration-300 z-[70] glass rounded-xl px-4 py-3 text-sm text-gray-100 shadow-2xl max-w-sm"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    function pad(value) {
+      return String(value).padStart(2, '0');
+    }
+
+    function initializeCountdown() {
+      const key = 'aquario-countdown-end';
+      const durationMs = ((2 * 60 * 60) + (47 * 60) + 33) * 1000;
+      const now = Date.now();
+      let end = Number(localStorage.getItem(key));
+
+      if (!end || end < now) {
+        end = now + durationMs;
+        localStorage.setItem(key, String(end));
+      }
+
+      function render() {
+        const diff = Math.max(0, end - Date.now());
+        const totalSeconds = Math.floor(diff / 1000);
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        const hEl = document.getElementById('hours');
+        const mEl = document.getElementById('minutes');
+        const sEl = document.getElementById('seconds');
+
+        if (hEl) hEl.textContent = pad(hours);
+        if (mEl) mEl.textContent = pad(minutes);
+        if (sEl) sEl.textContent = pad(seconds);
+
+        if (diff <= 0) {
+          end = Date.now() + durationMs;
+          localStorage.setItem(key, String(end));
+        }
+      }
+
+      render();
+      setInterval(render, 1000);
+    }
+
+    function toggleFaq(button) {
+      const item = button.closest('.faq-item');
+      const isActive = item.classList.contains('active');
+
+      document.querySelectorAll('.faq-item').forEach((faq) => {
+        faq.classList.remove('active');
+      });
+
+      if (!isActive) {
+        item.classList.add('active');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('translate-y-8', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-8', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    // Inicializações após o carregamento da página
+    document.addEventListener('DOMContentLoaded', () => {
+      // Inserir o ano atual no rodapé
+      const yearElement = document.getElementById('currentYear');
+      if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+      }
+
+      // Iniciar contador
+      initializeCountdown();
+
+      // Iniciar Carrossel
+      new Swiper('.mySwiper', {
+        effect: 'coverflow',
+        grabCursor: true,
+        centeredSlides: true,
+        slidesPerView: 'auto',
+        loop: true,
+        speed: 850,
+        autoplay: {
+          delay: 3200,
+          disableOnInteraction: false,
+        },
+        coverflowEffect: {
+          rotate: 0,
+          stretch: 0,
+          depth: 140,
+          modifier: 2,
+          scale: 0.92,
+          slideShadows: false,
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+      });
+
+      // Renderizar Ícones
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
