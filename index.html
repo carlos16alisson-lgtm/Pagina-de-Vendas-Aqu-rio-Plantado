@@ -3,270 +3,153 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Elite do Aquarismo | Comunidade VIP do Carlinho Aquarista</title>
-  <meta name="description" content="O aquarismo não precisa ser solitário e frustrante. Junte-se à comunidade onde aquaristas reais evoluem juntos e compartilham a rotina do hobby." />
-
+  <title>Protocolo Cristal | Carlinho Aquarista</title>
+  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 
   <style>
     * { font-family: 'Plus Jakarta Sans', sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background-color: #040d06; color: #e2e8f0; }
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #040d06; }
-    ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 999px; }
-
-    .glass { background: rgba(16, 185, 129, 0.05); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(16, 185, 129, 0.15); }
-    .glass-card { background: linear-gradient(145deg, rgba(16, 185, 129, 0.08) 0%, rgba(0, 0, 0, 0.4) 100%); backdrop-filter: blur(20px); border: 1px solid rgba(16, 185, 129, 0.15); transition: transform 0.3s ease, border-color 0.3s ease; }
-    .glass-card:hover { border-color: rgba(16, 185, 129, 0.4); transform: translateY(-5px); }
+    body { background-color: #040d06; color: #e2e8f0; scroll-behavior: smooth; }
     
-    .text-glow { text-shadow: 0 0 30px rgba(16, 185, 129, 0.5); }
-    .gradient-text { background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #059669 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .glass { background: rgba(16, 185, 129, 0.05); backdrop-filter: blur(12px); border: 1px solid rgba(16, 185, 129, 0.15); }
+    .glass-card { background: linear-gradient(145deg, rgba(16, 185, 129, 0.08) 0%, rgba(0, 0, 0, 0.4) 100%); border: 1px solid rgba(16, 185, 129, 0.15); }
+    .gradient-text { background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #059669 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     
-    @keyframes pulse-glow {
-      0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
-      50% { box-shadow: 0 0 40px rgba(16, 185, 129, 0.6); }
+    .btn-pulse { animation: pulse 2.5s infinite; }
+    @keyframes pulse { 
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); } 
+      70% { box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); } 
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } 
     }
-    .btn-pulse { animation: pulse-glow 2.5s ease-in-out infinite; }
     
-    .section-gradient { background: linear-gradient(180deg, #040d06 0%, #061a0c 50%, #040d06 100%); }
-    .cta-gradient { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
-    .cta-gradient:hover { background: linear-gradient(135deg, #34d399 0%, #10b981 100%); }
-    
-    .noise-overlay { position: absolute; inset: 0; pointer-events: none; opacity: 0.15; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); }
-    
-    .hero-blur { position: absolute; filter: blur(120px); z-index: 0; pointer-events: none; }
-    
-    /* Swiper custom */
-    .swiper-slide { width: 320px; height: auto; opacity: 0.5; transition: opacity 0.3s; }
-    .swiper-slide-active { opacity: 1; }
-    .swiper-pagination-bullet { background: #10b981 !important; }
+    .noise { position: absolute; inset: 0; opacity: 0.1; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   </style>
 </head>
-<body class="overflow-x-hidden antialiased">
+<body class="antialiased overflow-x-hidden">
 
-  <div class="bg-emerald-900/80 backdrop-blur-md fixed top-0 w-full z-50 border-b border-emerald-500/30">
-    <div class="max-w-7xl mx-auto py-2 px-4 flex justify-center items-center gap-3 text-sm font-medium">
-      <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
-      <p>O acesso ao grupo está liberado. <span class="text-emerald-300 font-bold">Vagas limitadas pela plataforma.</span></p>
+  <nav class="fixed top-0 w-full z-50 bg-emerald-950/80 backdrop-blur-md border-b border-emerald-500/20">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <i data-lucide="fish" class="text-emerald-400 w-6 h-6"></i>
+        <span class="font-extrabold text-lg tracking-tighter uppercase">Carlinho <span class="text-emerald-400 font-normal italic">Aquarista</span></span>
+      </div>
+      <div class="hidden md:flex gap-2 items-center text-xs font-bold uppercase text-emerald-400">
+        <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+        Acesso ao Manual Liberado
+      </div>
     </div>
-  </div>
+  </nav>
 
-  <section class="min-h-[90vh] flex items-center justify-center relative pt-20 section-gradient overflow-hidden">
-    <div class="noise-overlay"></div>
-    <div class="hero-blur w-[500px] h-[500px] bg-emerald-600/20 rounded-full top-0 left-[-100px]"></div>
-    <div class="hero-blur w-[400px] h-[400px] bg-emerald-800/30 rounded-full bottom-0 right-[-50px]"></div>
+  <header class="relative min-h-screen flex items-center justify-center pt-20 px-4 overflow-hidden">
+    <div class="noise"></div>
+    <div class="absolute w-[500px] h-[500px] bg-emerald-600/10 rounded-full blur-[120px] -top-20 -left-20"></div>
 
-    <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
-      <div class="inline-flex items-center gap-2 glass px-5 py-2 rounded-full mb-8 animate__animated animate__fadeInDown">
-        <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
-        <span class="text-sm font-semibold tracking-wide text-emerald-300 uppercase">Comunidade Carlinho Aquarista</span>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full mb-8 animate__animated animate__fadeInDown">
+        <i data-lucide="microscope" class="w-4 h-4 text-emerald-400"></i>
+        <span class="text-xs font-bold tracking-widest uppercase">Ciência Aplicada ao Aquarismo</span>
       </div>
 
-      <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold leading-tight mb-6 animate__animated animate__fadeInUp">
-        O aquarismo não foi feito para ser um hobby <span class="text-gray-500 line-through">solitário</span>.
+      <h1 class="text-4xl md:text-7xl font-extrabold mb-6 leading-tight animate__animated animate__fadeInUp">
+        Domine a Biologia e tenha um <span class="gradient-text">Aquário Transparente</span> em 7 dias.
       </h1>
 
-      <p class="text-lg md:text-2xl text-gray-400 mb-10 max-w-3xl mx-auto animate__animated animate__fadeInUp animate__delay-1s leading-relaxed">
-        Chega de lutar sozinho contra algas, peixes doentes e vendedores que só querem seu dinheiro. Junte-se à elite que domina a biologia e vive a <strong class="text-emerald-400">verdadeira essência</strong> do aquário plantado todos os dias.
+      <p class="text-lg md:text-2xl text-gray-400 mb-10 max-w-2xl mx-auto animate__animated animate__fadeInUp animate__delay-1s">
+        O método prático para acabar com a água turva e as algas, validado nos meus aquários de 80L e 50L. Toque para abrir o manual e pare de perder peixes.
       </p>
 
-      <div class="animate__animated animate__fadeInUp animate__delay-2s flex flex-col items-center">
-        <a href="#convite" class="cta-gradient btn-pulse flex items-center justify-center gap-3 text-white font-bold text-lg md:text-xl px-8 py-5 rounded-xl w-full md:w-auto transition-transform hover:scale-105 shadow-2xl">
-          Quero Fazer Parte da Comunidade
-          <i data-lucide="arrow-right" class="w-6 h-6"></i>
+      <div class="flex flex-col items-center gap-6 animate__animated animate__fadeInUp animate__delay-2s">
+        <a href="https://heyzine.com/flip-book/c6722b05cb.html" target="_blank" class="btn-pulse bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-6 px-12 rounded-2xl text-xl md:text-2xl transition-all flex items-center gap-4 w-full md:w-auto justify-center shadow-2xl">
+          <i data-lucide="book-open" class="w-7 h-7"></i>
+          LER MANUAL INTERATIVO
         </a>
-        <p class="mt-4 text-sm text-gray-500 flex items-center gap-2">
-          <i data-lucide="unlock" class="w-4 h-4"></i> Acesso 100% Gratuito (Por tempo limitado)
-        </p>
+        <p class="text-sm text-gray-500 italic">Interativo: Toque para folhear digitalmente.</p>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section class="py-24 px-4 bg-[#030806] relative border-t border-emerald-900/30">
-    <div class="max-w-5xl mx-auto">
-      <div class="grid md:grid-cols-2 gap-16 items-center">
-        <div>
-          <span class="text-emerald-500 font-bold tracking-widest text-sm uppercase mb-4 block">A Verdade Nua e Crua</span>
-          <h2 class="text-3xl md:text-5xl font-extrabold mb-6 leading-tight">
-            Eu sei o que você sente quando olha para o vidro e vê que <span class="text-red-400">algo deu errado.</span>
+  <section class="py-24 px-4 relative">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="relative group">
+          <div class="absolute inset-0 bg-emerald-500/20 blur-3xl transition-all"></div>
+          <img src="https://i.ibb.co/6R7RcnhT/067910b7-2db1-431e-958c-f4ce3e74a351.jpg" class="rounded-3xl border border-emerald-500/30 relative z-10 shadow-2xl" alt="Aquário Carlinho Aquarista" />
+        </div>
+
+        <div class="space-y-8">
+          <h2 class="text-3xl md:text-5xl font-extrabold leading-tight">
+            Pare de montar enfeites, <br /><span class="text-emerald-400 italic">crie ecossistemas vivos.</span>
           </h2>
-          <div class="space-y-6 text-gray-400 text-lg">
-            <p>A frustração de acordar e encontrar o peixe que você amava sem vida no fundo do substrato.</p>
-            <p>O sentimento de impotência quando a água fica turva, o vidro enche de algas e a visita chega na sua casa perguntando: <em>"Por que seu aquário está tão sujo?"</em></p>
-            <p>Eu, <strong>Carlinho Aquarista</strong>, já estive nessa trincheira. Já gastei fortunas em "produtos milagrosos" indicados por lojistas que só queriam bater meta no fim do mês.</p>
-            <p class="text-emerald-300 font-medium text-xl border-l-4 border-emerald-500 pl-4">A culpa não é sua. O problema é que tentaram te ensinar a comprar equipamentos, não a criar biologia.</p>
-          </div>
-        </div>
-        
-        <div class="relative">
-          <div class="absolute inset-0 bg-emerald-500/10 blur-2xl rounded-full"></div>
-          <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be1?auto=format&fit=crop&w=800&q=80" alt="Aquário Plantado" class="relative rounded-2xl border border-emerald-800 shadow-2xl z-10 opacity-80" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-24 px-4 section-gradient relative">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-20">
-        <h2 class="text-3xl md:text-5xl font-extrabold mb-6">
-          Mais do que um grupo. <br /><span class="gradient-text">Um Ecossistema de Apoio.</span>
-        </h2>
-        <p class="text-xl text-gray-400 max-w-2xl mx-auto">
-          Ao entrar, você não é apenas um número. Você passa a conviver diariamente com pessoas que respiram o mesmo ar (e a mesma água) que você.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="glass-card p-8 rounded-2xl">
-          <div class="w-14 h-14 bg-emerald-500/20 rounded-xl flex items-center justify-center mb-6 text-emerald-400">
-            <i data-lucide="coffee" class="w-7 h-7"></i>
-          </div>
-          <h3 class="text-2xl font-bold mb-4">A Rotina Compartilhada</h3>
-          <p class="text-gray-400 leading-relaxed">Tomar o café da manhã enviando a foto da evolução das suas plantas. Discutir o comportamento dos Acarás e Corydoras. O hobby ganha vida quando é compartilhado.</p>
-        </div>
-
-        <div class="glass-card p-8 rounded-2xl border-t-2 border-emerald-500">
-          <div class="w-14 h-14 bg-emerald-500/20 rounded-xl flex items-center justify-center mb-6 text-emerald-400">
-            <i data-lucide="microscope" class="w-7 h-7"></i>
-          </div>
-          <h3 class="text-2xl font-bold mb-4">Alto Nível Técnico</h3>
-          <p class="text-gray-400 leading-relaxed">Não ficamos no básico. Você vai aprender a ler os sinais da água, entender o ciclo do nitrogênio a fundo e dominar a guerra biológica contra as algas. Nivelamos por cima.</p>
-        </div>
-
-        <div class="glass-card p-8 rounded-2xl">
-          <div class="w-14 h-14 bg-emerald-500/20 rounded-xl flex items-center justify-center mb-6 text-emerald-400">
-            <i data-lucide="shield" class="w-7 h-7"></i>
-          </div>
-          <h3 class="text-2xl font-bold mb-4">Apoio na Emergência</h3>
-          <p class="text-gray-400 leading-relaxed">Pico de amônia às 22h? Não sabe o que fazer? A comunidade é o seu pronto-socorro. Sempre haverá um aquarista experiente pronto para guiar seus passos.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-20 px-4 bg-[#030806]">
-    <div class="max-w-5xl mx-auto glass p-8 md:p-12 rounded-3xl relative overflow-hidden flex flex-col md:flex-row items-center gap-10 border border-emerald-700/50">
-      <div class="absolute -right-20 -top-20 w-64 h-64 bg-emerald-600/30 blur-3xl rounded-full"></div>
-      
-      <div class="md:w-1/2 relative z-10">
-        <span class="bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-4 inline-block">Presente de Boas Vindas</span>
-        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">O Protocolo de Emergência (PDF)</h2>
-        <p class="text-gray-300 mb-6 text-lg">
-          Assim que você entrar no grupo, o seu primeiro acesso será ao nosso guia prático. O passo a passo para estabilizar sua água nos primeiros 7 dias e parar de perder peixes.
-        </p>
-        <ul class="space-y-3 text-emerald-200">
-          <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i> Checklist de compras blindada.</li>
-          <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500"></i> Plano de ação TPA (Troca Parcial).</li>
-        </ul>
-      </div>
-
-      <div class="md:w-1/2 flex justify-center z-10">
-        <div class="w-48 h-64 bg-gradient-to-br from-emerald-800 to-[#040d06] rounded-xl border-2 border-emerald-500/50 shadow-[0_0_40px_rgba(16,185,129,0.3)] flex flex-col items-center justify-center p-4 text-center transform -rotate-3 hover:rotate-0 transition-transform cursor-pointer">
-          <i data-lucide="book" class="w-12 h-12 text-emerald-400 mb-4"></i>
-          <p class="font-bold text-lg">Guia Prático</p>
-          <p class="text-xs text-gray-400 mt-2">Download Imediato no WhatsApp</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-24 px-4 section-gradient">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-5xl font-extrabold mb-4">A força do <span class="text-emerald-400">nosso cardume</span></h2>
-        <p class="text-gray-400 text-lg">Histórias reais de quem transformou o aquário junto com a comunidade.</p>
-      </div>
-
-      <div class="swiper mySwiper pb-12">
-        <div class="swiper-wrapper">
-          <div class="swiper-slide glass-card rounded-2xl p-6 border-emerald-800/50 flex flex-col h-full">
-            <div class="flex items-center gap-4 mb-4">
-              <div class="w-12 h-12 rounded-full bg-emerald-900 flex items-center justify-center font-bold text-xl border border-emerald-500 text-emerald-400">M</div>
-              <div>
-                <p class="font-bold text-white">Marcos V.</p>
-                <p class="text-xs text-emerald-400">Membro há 3 meses</p>
-              </div>
-            </div>
-            <p class="text-gray-300 italic flex-grow">"Postei uma dúvida sobre meu Oscar às 22h. Em 5 minutos a galera me guiou sobre a temperatura e TPA. É outro nível não estar sozinho nisso."</p>
-          </div>
-
-          <div class="swiper-slide glass-card rounded-2xl p-6 border-emerald-800/50 flex flex-col h-full">
-            <div class="flex items-center gap-4 mb-4">
-              <div class="w-12 h-12 rounded-full bg-emerald-900 flex items-center justify-center font-bold text-xl border border-emerald-500 text-emerald-400">A</div>
-              <div>
-                <p class="font-bold text-white">Ana R.</p>
-                <p class="text-xs text-emerald-400">Membro há 1 mês</p>
-              </div>
-            </div>
-            <p class="text-gray-300 italic flex-grow">"Mostrar meu aquário plantado na sexta-feira e receber elogios e dicas construtivas mudou meu hobby. O PDF gratuito já salvou meu bolso na primeira semana."</p>
-          </div>
           
-          <div class="swiper-slide glass-card rounded-2xl p-6 border-emerald-800/50 flex flex-col h-full">
-            <div class="flex items-center gap-4 mb-4">
-              <div class="w-12 h-12 rounded-full bg-emerald-900 flex items-center justify-center font-bold text-xl border border-emerald-500 text-emerald-400">T</div>
+          <div class="space-y-6">
+            <div class="flex gap-4 items-start">
+              <div class="w-12 h-12 glass rounded-xl flex items-center justify-center shrink-0 border-emerald-500/40">
+                <i data-lucide="zap" class="text-emerald-400"></i>
+              </div>
               <div>
-                <p class="font-bold text-white">Thiago S.</p>
-                <p class="text-xs text-emerald-400">Membro há 6 meses</p>
+                <h4 class="font-bold text-xl">Protocolo de 7 Dias</h4>
+                <p class="text-gray-400">O guia de emergência para quem cansou de lutar contra a sujeira e a amônia alta.</p>
               </div>
             </div>
-            <p class="text-gray-300 italic flex-grow">"Carlinho tem uma paciência gigante. O conhecimento de alto nível que rola nos áudios do grupo vale mais que muito curso pago por aí."</p>
+
+            <div class="flex gap-4 items-start">
+              <div class="w-12 h-12 glass rounded-xl flex items-center justify-center shrink-0 border-emerald-500/40">
+                <i data-lucide="shield-alert" class="text-emerald-400"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-xl">Guerra às Algas</h4>
+                <p class="text-gray-400">Entenda por que elas aparecem e como eliminá-las sem usar remédios caros.</p>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="swiper-pagination mt-8"></div>
       </div>
     </div>
   </section>
 
-  <section id="convite" class="py-32 px-4 bg-[#010503] relative border-t border-emerald-500/20">
-    <div class="max-w-3xl mx-auto text-center relative z-10">
-      <div class="w-20 h-20 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-8 border border-emerald-500/50">
-        <i data-lucide="handshake" class="w-10 h-10 text-emerald-400"></i>
+  <section class="py-24 px-4 bg-emerald-950/20 border-y border-emerald-900/30">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 class="text-3xl md:text-5xl font-extrabold mb-8">O Portal para a <span class="text-emerald-400 italic">Elite do Aquarismo.</span></h2>
+      <p class="text-xl text-gray-400 mb-12 max-w-3xl mx-auto">
+        Dentro do seu Manual, na última página, você encontrará o acesso exclusivo à nossa Comunidade VIP. Lá resolvemos emergências em tempo real e compartilhamos a rotina com **Acarás Bandeira e Corydoras**.
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="space-y-6">
+          <div class="glass-card p-6 rounded-2xl text-left border-l-4 border-emerald-500">
+            <h4 class="font-bold text-xl mb-2 flex items-center gap-2">
+              <i data-lucide="message-circle" class="text-emerald-400"></i> Suporte Técnico Real
+            </h4>
+            <p class="text-gray-400">Dúvidas sobre filtragem ou comportamento animal? O grupo responde rápido.</p>
+          </div>
+          <div class="glass-card p-6 rounded-2xl text-left border-l-4 border-emerald-500">
+            <h4 class="font-bold text-xl mb-2 flex items-center gap-2">
+              <i data-lucide="trophy" class="text-emerald-400"></i> Game do Aquário
+            </h4>
+            <p class="text-gray-400">Mostre sua evolução semanal e ganhe destaque oficial nas minhas redes para +467 mil pessoas.</p>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <div class="absolute inset-0 bg-emerald-500/10 blur-3xl"></div>
+          <a href="https://ibb.co/fdVt2X61" target="_blank">
+            <img src="https://i.ibb.co/WvNF6H8x/Whats-App-Image-2026-04-21-at-00-25-54.jpg" class="rounded-2xl border-2 border-emerald-500 shadow-[0_0_50px_rgba(16,185,129,0.2)] relative z-10 transition-transform group-hover:scale-[1.02]" alt="Como acessar a Comunidade VIP" />
+          </a>
+          <p class="mt-4 text-xs text-emerald-500 font-bold uppercase tracking-widest italic">Acesso exclusivo disponível na última página do Manual</p>
+        </div>
       </div>
-      <h2 class="text-4xl md:text-6xl font-extrabold mb-6">
-        A porta está <span class="text-emerald-400">aberta.</span>
-      </h2>
-      <p class="text-xl text-gray-400 mb-10 leading-relaxed">
-        Se você está disposto a aprender, compartilhar e evoluir o seu aquário junto com pessoas fantásticas, o seu lugar é aqui.
-      </p>
-      
-      <a href="https://chat.whatsapp.com/SEULINKAQUI" class="cta-gradient btn-pulse flex items-center justify-center gap-4 text-white font-bold text-xl md:text-2xl px-8 py-6 rounded-2xl w-full transition-transform hover:scale-105 shadow-[0_0_50px_rgba(16,185,129,0.2)]">
-        <i data-lucide="message-circle" class="w-8 h-8"></i>
-        Entrar na Comunidade no WhatsApp
-      </a>
-      <p class="mt-6 text-gray-500 flex items-center justify-center gap-2">
-        <i data-lucide="shield" class="w-4 h-4"></i>
-        Ambiente moderado, focado e livre de spam.
-      </p>
     </div>
-    
-    <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-emerald-900/10 to-transparent pointer-events-none"></div>
   </section>
 
-  <footer class="py-8 text-center text-gray-600 bg-black text-sm border-t border-gray-900">
-    <p>© 2026 Carlinho Aquarista. Todos os direitos reservados à Comunidade.</p>
+  <footer class="py-12 text-center text-gray-600 text-sm">
+    <p>© 2026 Carlinho Aquarista. Todos os direitos reservados.</p>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
-      new Swiper('.mySwiper', {
-        slidesPerView: 1,
-        spaceBetween: 20,
-        breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } },
-        loop: true, speed: 600,
-        autoplay: { delay: 4000, disableOnInteraction: false },
-        pagination: { el: '.swiper-pagination', clickable: true }
-      });
-    });
-  </script>
+  <script>lucide.createIcons();</script>
 </body>
 </html>
